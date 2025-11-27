@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- dasiy ui + tailwind -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Document</title>
+</head>
+<!-- bg-[#F4F5F7] -->
+<body class="bg-[#F4F5F7] overflow-x-hidden ">
+
+  <!-- ========== Header ========== -->
+  <div
+    class="flex justify-between items-center min-h-[60px] max-w-lg mx-auto border-b border-gray-200 bg-white px-4 sticky z-50 m,  top-0">
+
+    <div class="flex items-center gap-3">
+      <img src="./assets/Group.png" alt="" class="h-[45px]">
+      <div>
+        <h1 class="font-bold text-lg">$<span id="main-balance">4500</span></h1>
+        <p class="text-xs text-gray-500">Available Balance</p>
+      </div>
+    </div>
+
+    <button id="logout-btn" class="btn btn-sm btn-error text-white">Logout</button>
+
+
+
+  </div>
+
+
+
+
+
+  <!-- ========== Welcome Section ========== -->
+  <div class="max-w-lg mx-auto p-4 bg-white rounded-b-lg">
+
+    <h1 class="font-bold text-3xl mt-5">🔥 Welcome to Payooo!</h1>
+    <p class="ml-1 mt-2 text-gray-600">
+      Enjoy easy & convenient financial services with us.
+      Cashout charge is low and fast.
+    </p>
+
+    <!-- ========== Dashboard Icons ========== -->
+    <div class="grid grid-cols-3 gap-4 md:gap-8 mt-6 p-3">
+
+      <div id="add-money-btn" class=" form-btn flex flex-col border-2 border-gray-300 items-center p-4 shadow-md rounded-lg  cursor-pointer 
+transition-all duration-[1500ms] hover:bg-red-400
+     hover:-translate-y-2 hover:rotate-x-6 hover:rotate-y-6
+[transform-style:preserve-3d] [perspective:800px] hover:font-bold
+      ">
+
+        <img src="./assets/wallet1.png" class="h-8">
+        <p class="text-xs mt-2">Add Money</p>
+      </div>
+
+
+      <div id="cashout-btn" class=" form-btn flex flex-col items-center p-4 shadow-md rounded-lg
+       cursor-pointer  
+transition-all duration-[1500ms] hover:bg-red-400
+     hover:-translate-y-2 hover:rotate-x-6 hover:rotate-y-6
+[transform-style:preserve-3d] [perspective:800px] hover:font-bold
+       border-gray-300 border-2">
+        <img src="./assets/send1.png" class="h-8">
+        <p class="text-xs mt-2">Cashout</p>
+      </div>
+
+      <div id="transferMoney-btn" class=" form-btn flex flex-col items-center p-4 shadow-md rounded-lg
+       cursor-pointer transition-all duration-[1500ms] hover:bg-red-400 hover:-translate-y-2 hover:rotate-x-6 hover:rotate-y-[transform-style:preserve-3d] [perspective:800px] hover:font-bold border-gray-300 border-2">
+        <img src="./assets/money1.png" class="h-8">
+        <p class="text-xs mt-2">Transfer</p>
+      </div>
+
+      <div id="Bonus" class="form-btn flex flex-col items-center p-4 shadow-md rounded-lg  cursor-pointer  border-gray-300 border-2
+      ">
+        <img src="./assets/bonus1.png" class="h-8">
+        <p class="text-xs mt-2">Bonus</p>
+      </div>
+
+      <div id="Bill-btn" class="form-btn  flex flex-col items-center p-4 shadow-md rounded-lg cursor-pointer  border-gray-300 border-2 
+transition-all duration-[1500ms] hover:bg-red-400
+     hover:-translate-y-2 hover:rotate-x-6 hover:rotate-y-6
+[transform-style:preserve-3d] [perspective:800px] hover:font-bold">
+        <img src="./assets/purse1.png" class="h-8">
+        <p class="text-xs mt-2">Pay Bill</p>
+      </div>
+
+      <div id="history" class=" form-btn flex flex-col items-center p-4 shadow-md rounded-lg cursor-pointer  border-gray-300 border-2 
+transition-all duration-[1500ms] hover:bg-red-400
+     hover:-translate-y-2 hover:rotate-x-6 hover:rotate-y-6
+[transform-style:preserve-3d] [perspective:800px] hover:font-bold">
+        <img src="./assets/transaction1.png" class="h-8">
+        <p class="text-xs mt-2">Transactions</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== Add Money Form ========== -->
+  <div class="max-w-lg mx-auto p-4 mt-6">
+
+    <div class="form" id="add-money-parent" style="display: none;  ">
+      <h1 class="font-bold text-xl mb-4">Add Money</h1>
+
+      <div class="bg-white p-7 rounded-lg shadow-sm">
+        <form class="space-y-4">
+
+          <!-- Select Bank -->
+          <div>
+            <label class="font-semibold">Select A Bank</label>
+            <select required id="Bank"
+              class="select select-primary w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200">
+              <option disabled selected>Select Bank</option>
+              <option>Brack Bank</option>
+              <option>Estaren Bank</option>
+              <option>Primer Bank</option>
+
+            </select>
+          </div>
+
+          <!-- Account Number -->
+          <div>
+            <label class="font-semibold">Bank Account Number</label>
+
+            <input id="AccountNumber" type="text" placeholder="Enter 11 Digit Number"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200" />
+
+          </div>
+
+          <!-- Amount -->
+          <div>
+            <label class="font-semibold">Amount to Add</label>
+            <input id="Add-money" type="number" placeholder="Enter Amount"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200" />
+          </div>
+
+          <!-- PIN -->
+          <div>
+            <label class="font-semibold">Add amount to withdraw</label>
+            <input id="pinNumber" type="number" placeholder="Enter 4 Digit Pin"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200" />
+          </div>
+
+          <!-- Button -->
+          <button id="btn" class="btn btn-primary w-full py-3 rounded-full">Add Money</button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- cashout money  -->
+
+    <div class="form" id="Cahout-parent" style="display: none;">
+      <h1 class="my-5 text-xl font-bold">CashOut</h1>
+
+      <div class="bg-white p-7 rounded-lg shadow-sm">
+        <form class="space-y-4">
+
+
+
+          <!-- Aggent Number -->
+          <div>
+            <label class="font-semibold block mb-2">Aggent Number</label>
+
+            <input id="agentNmber" type="number" placeholder="Enter 11 digit Aggent-number"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200" />
+          </div>
+
+          <!-- Amount -->
+          <div>
+            <label class="font-semibold block mb-2">Add amount to withdraw</label>
+            <input id="withdraw" type="number" placeholder="Enter Amount to withdraw"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200" />
+          </div>
+
+          <!-- PIN -->
+          <div class="">
+            <label class="font-semibold block mb-2">Enter Pin</label>
+            <input id="Pin2" type="number" placeholder="Enter 4 Digit Pin"
+              class="input input-neutral w-full rounded-full border border-gray-300 bg-gradient-to-r from-white via-gray-100 to-gray-200 " />
+          </div>
+
+          <!-- Button -->
+          <button id="btn2" class="btn btn-primary w-full py-3 rounded-full">Withdraw Money</button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Transfer money -->
+
+    <div class="form" id="transfer-parent" style="display: none;">
+      <h1 class="my-5 text-xl font-bold">Transfer Money</h1>
+    </div>
+
+
+    <!-- get-bonus -->
+
+    <div class="form" id="getbouns-parent" style="display: none;">
+      <h1 class="my-5 text-xl font-bold">Get-Bonus</h1>
+    </div>
+
+    <!-- pay bill -->
+    <div class="form" id="Bill-parent" style="display: none;">
+      <h1 class="my-5 text-xl font-bold">Pay Bill</h1>
+    </div>
+
+    <!-- transiction -->
+
+    <div class="form" id="Transiction" style="display: none;">
+      <h1 class="my-5 text-xl font-bold">Transaction</h1>
+    </div>
+
+
+
+  </div>
+
+
+  <script src="./home.js"></script>
+</body>
+
+</html>
